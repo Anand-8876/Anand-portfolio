@@ -22,8 +22,8 @@ const About = () => {
   const stats = [
     { value: '1.5+', label: 'Years Experience', desc: 'Full-time & Intern SDE roles', icon: Star },
     { value: '15+', label: 'Tech Tools', desc: 'MERN, Cloud & OpenCV stack', icon: Layers },
-    { value: '300+', label: 'APIs Audited', desc: 'Security audited (JWT & RBAC)', icon: ShieldCheck },
-    { value: '95%+', label: 'CV Model Accuracy', desc: 'Drowsiness & CNN pipelines', icon: Cpu }
+    { value: '~50', label: 'OTP-Gated Exports', desc: 'Patient-data downloads protected', icon: ShieldCheck },
+    { value: '1.6→1.7.6', label: 'Releases Shipped', desc: 'Sole dev, DevOps & security owner', icon: Cpu }
   ];
 
   const focusAreas = [

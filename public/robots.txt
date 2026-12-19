@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anand-portfolio-cyan.vercel.app/sitemap.xml

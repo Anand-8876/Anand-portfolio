@@ -17,163 +17,141 @@ const Projects = () => {
   const projects: Project[] = [
     {
       title: 'SSI Sutra v3',
-      description: 'Enterprise MERN-stack medical robotics platform. Integrated AWS Cognito authentication, synced via custom Lambda functions, and implemented CryptoJS API response encryption.',
-      tech: ['React.js', 'Redux Toolkit', 'Material-UI (MUI)', 'Node.js', 'Express.js', 'MongoDB', 'AWS Cognito/Lambda', 'CryptoJS', 'Docker', 'Nginx', 'Nodemailer'],
+      description: 'HIPAA-oriented field-service and clinical operations platform (17+ modules) for surgical robots. Sole owner of development, AWS/DevOps and security. Company code, so it is not public.',
+      tech: ['React', 'Redux Toolkit', 'MUI', 'Node.js', 'Express', 'MongoDB', 'Redis', 'AWS', 'Docker', 'Nginx', 'GitLab CI/CD'],
       icon: Briefcase,
       githubUrl: 'https://github.com/Anand-8876',
-      features: ['AWS Cognito & Lambda Auth Sync', 'CryptoJS API response encryption', 'Encrypted Local Storage tokens', 'EC2 Load Balancers for scaling'],
-      fileName: 'sutra_v3_security.ts',
-      codeSnippet: `import CryptoJS from 'crypto-js';
-import { CognitoIdentityProviderClient, AdminCreateUserCommand } from '@aws-sdk/client-cognito-identity-provider';
+      features: ['Blue/green EC2 deploys, no SSH', 'Trivy / Gitleaks / npm-audit gates', 'Least-privilege IAM + KMS secrets', 'Redis session revocation & CSRF'],
+      fileName: 'pipeline-overview.yml',
+      codeSnippet: `# Overview of the delivery pipeline (summary, not source code)
+stages: [validate, security, package, build, image-scan, approve, deploy, observe]
 
-// Secure and obfuscate API responses and preview data
-export function encryptResponse(payload: any, secretKey: string) {
-  return CryptoJS.AES.encrypt(JSON.stringify(payload), secretKey).toString();
-}
-
-// Lambda synchronization logic: Sync auth users with Cognito User Pool
-export async function syncUserToCognitoPool(user: { email: string }) {
-  const client = new CognitoIdentityProviderClient({ region: 'us-east-1' });
-  await client.send(new AdminCreateUserCommand({
-    UserPoolId: process.env.COGNITO_USER_POOL_ID,
-    Username: user.email
-  }));
-}`
+security:  gitleaks, npm audit, trivy (fail on HIGH/CRITICAL), CycloneDX SBOM
+images:    ECR, immutable tags, scan-on-push
+staging:   from the staging branch, ~20 min deploys
+prod:      only from v<x.y.z> tags, manual approval
+deploy:    blue/green on EC2, health checks, gated rollback, no SSH
+secrets:   SSM Parameter Store + Secrets Manager, KMS-encrypted`
     },
     {
       title: 'Mantra Nucleus',
-      description: 'Real-time hospital management telemetry and medical dashboard streaming system supporting live feeds and surgical analytics dashboard.',
-      tech: ['React', 'Vite', 'Node.js', 'Express.js', 'WebRTC', 'Socket.io', 'MongoDB'],
+      description: 'Hospital-management features built during my internship, including real-time video between users over WebRTC with Socket.io signalling. Company code, so it is not public.',
+      tech: ['React', 'Vite', 'Node.js', 'Express', 'WebRTC', 'Socket.io', 'MongoDB'],
       icon: FileCode,
       githubUrl: 'https://github.com/Anand-8876',
-      features: ['WebRTC Telemetry feeds', 'Socket.io hospital streams', 'Responsive data metrics', 'Highly optimized schemas'],
-      fileName: 'nucleus_telemetry.ts',
-      codeSnippet: `import { WebRTCStreamer } from './webrtc_stream';
-import io from 'socket.io-client';
-
-export function streamMantraNucleusTelemetry(hospitalId: string) {
-  const client = io('wss://nucleus.ssi.net');
-  const streamer = new WebRTCStreamer();
-  streamer.on('telemetry', (data) => {
-    client.emit('hospital_telemetry', { hospitalId, data });
-  });
-}`
+      features: ['WebRTC real-time video', 'Socket.io signalling', 'React + Vite frontend', 'Node.js backend'],
+      fileName: 'overview.md',
+      codeSnippet: `# Overview (summary, not source code)
+frontend:  React + Vite
+backend:   Node.js / Express, MongoDB
+realtime:  WebRTC peer connections for video,
+           Socket.io for offer/answer/ICE signalling`
     },
     {
       title: 'Drowsiness Detection System',
-      description: 'AI-powered real-time drowsiness detection system using computer vision and machine learning. Monitors driver alertness through eye tracking and facial recognition to prevent accidents.',
-      tech: ['Python', 'OpenCV', 'TensorFlow', 'Keras', 'NumPy', 'Flask'],
+      description: 'Webcam drowsiness detector: finds the eyes with dlib\'s 68 facial landmarks, computes the eye aspect ratio each frame, and sounds an alarm when the eyes stay closed too long. Adapted from an open-source project (mohitwildbeast/Driver-Drowsiness-Detector).',
+      tech: ['Python', 'OpenCV', 'dlib', 'SciPy', 'imutils', 'pygame'],
       icon: Eye,
       githubUrl: 'https://github.com/Anand-8876/Drowsiness-detection-system',
-      features: ['Real-time Eye Tracking', 'Facial Recognition', 'Alert System', 'High Accuracy Detection'],
+      features: ['68-point facial landmarks', 'Eye aspect ratio (EAR)', 'Consecutive-frame threshold', 'Audio alarm'],
       fileName: 'drowsiness_detect.py',
-      codeSnippet: `import cv2, tensorflow as tf
-from driver_alert import AlertSystem
+      codeSnippet: `def eye_aspect_ratio(eye):
+    A = distance.euclidean(eye[1], eye[5])
+    B = distance.euclidean(eye[2], eye[4])
+    C = distance.euclidean(eye[0], eye[3])
+    return (A + B) / (2 * C)
 
-def monitor_driver_alertness(frame):
-    # Process camera frames using OpenCV
-    facial_landmarks = detect_landmarks(frame)
-    ear = calculate_eye_aspect_ratio(facial_landmarks)
-    
-    if ear < DEBOUNCE_THRESHOLD:
-        AlertSystem.trigger_buzzer() # 95%+ accuracy
-        return "ALERT: Drowsy Detected"
-    return "STATUS: Active"`
+if eyeAspectRatio < EYE_ASPECT_RATIO_THRESHOLD:
+    COUNTER += 1
+    if COUNTER >= EYE_ASPECT_RATIO_CONSEC_FRAMES:
+        pygame.mixer.music.play(-1)   # wake the driver
+else:
+    pygame.mixer.music.stop()
+    COUNTER = 0`
     },
     {
-      title: 'Image Identification using CNN',
-      description: 'Advanced computer vision application using Convolutional Neural Networks for multi-class image classification. Trained on custom datasets with data augmentation techniques achieving high accuracy.',
-      tech: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'NumPy', 'Matplotlib'],
+      title: 'Image Classification with CNN',
+      description: 'A convolutional neural network trained from scratch on CIFAR-10 (10 classes) with TensorFlow/Keras. Three conv layers, two max-pooling layers and a dense head; about 70% test accuracy after 10 epochs.',
+      tech: ['Python', 'TensorFlow', 'Keras', 'NumPy', 'Matplotlib'],
       icon: Brain,
       githubUrl: 'https://github.com/Anand-8876/image-classification-CNN',
-      features: ['Custom CNN Architecture', 'Data Augmentation', 'Transfer Learning', '95%+ Accuracy'],
-      fileName: 'cnn_model.py',
-      codeSnippet: `from keras import layers, models
+      features: ['CIFAR-10, 10 classes', 'CNN built from scratch', '~70% test accuracy', 'Jupyter notebook'],
+      fileName: 'cnn_cifar10.py',
+      codeSnippet: `model = models.Sequential()
+model.add(layers.Conv2D(32, (3,3), activation='relu', input_shape=(32,32,3)))
+model.add(MaxPooling2D(2,2))
+model.add(Conv2D(64, (3,3), activation='relu'))
+model.add(MaxPooling2D(pool_size=(2,2)))
+model.add(Conv2D(64, (3,3), activation='relu'))
+model.add(layers.Flatten())
+model.add(Dense(64, activation='relu'))
+model.add(Dense(10, activation='softmax'))
 
-def build_augment_cnn(input_shape, classes):
-    model = models.Sequential()
-    # Adding Conv + MaxPooling Layers
-    model.add(layers.Conv2D(32, (3,3), activation='relu', input_shape=input_shape))
-    model.add(layers.MaxPooling2D((2,2)))
-    model.add(layers.Conv2D(64, (3,3), activation='relu'))
-    model.add(layers.Dense(classes, activation='softmax'))
-    
-    model.compile(optimizer='adam', loss='categorical_crossentropy')
-    return model`
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])`
     },
     {
       title: 'Niyukti Job Portal',
-      description: 'Comprehensive job portal connecting job seekers with employers. Features advanced search filters, application tracking, resume builder, and employer dashboard for job management.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'Socket.io'],
+      description: 'Frontend for a job portal (landing page with job categories, featured jobs and company spotlight), plus a prototype mock-interview app that uses the browser Web Speech API for voice answers.',
+      tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion', 'Web Speech API'],
       icon: Briefcase,
       githubUrl: 'https://github.com/Anand-8876/Niyukti-JOB-Portal',
-      features: ['Job Search & Filter', 'Resume Builder', 'Application Tracking', 'Employer Dashboard'],
-      fileName: 'job_portal_api.ts',
-      codeSnippet: `import express from 'express';
-import { verifyJWT } from '../middleware/auth';
-import { JobModel } from '../models/Job';
+      features: ['Job categories & featured jobs', 'Company spotlight', 'Voice mock-interview prototype', 'Role-based routes (prototype)'],
+      fileName: 'SpeechControls.tsx',
+      codeSnippet: `const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognitionInstance = new SpeechRecognition();
 
-const router = express.Router();
+recognitionInstance.continuous = true;
+recognitionInstance.interimResults = true;
+recognitionInstance.lang = 'en-US';
 
-router.post('/jobs/apply', verifyJWT, async (req, res) => {
-  const { jobId, resumeUrl } = req.body;
-  const application = await JobModel.createApplication({
-    jobId,
-    applicantId: req.user.id,
-    resumeUrl
-  });
-  
-  res.status(201).json({ status: 'applied', application });
-});`
+recognitionInstance.onresult = (event) => {
+  let finalTranscript = '';
+  for (let i = event.resultIndex; i < event.results.length; i++) {
+    if (event.results[i].isFinal) {
+      finalTranscript += event.results[i][0].transcript;
+    }
+  }
+};`
     },
     {
       title: 'Nexus AI',
-      description: 'Simple and intuitive chatbot application built with modern web technologies. Features clean UI, message history, and responsive design for seamless user interaction.',
-      tech: ['React', 'JavaScript', 'CSS3', 'HTML5', 'Node.js', 'Express'],
+      description: 'Chat-assistant UI prototype in Next.js: login screen, collapsible sidebar, message history and typing indicator. Replies are simulated in the browser; no model backend is connected yet.',
+      tech: ['Next.js', 'React', 'JavaScript', 'Tailwind CSS'],
       icon: Brain,
       githubUrl: 'https://github.com/Anand-8876/Nexus-Ai',
-      features: ['Clean Chat Interface', 'Message History', 'Responsive Design', 'Real-time Messaging'],
-      fileName: 'nexus_chat.jsx',
-      codeSnippet: `import React, { useState } from 'react';
-
-export default function ChatWindow() {
-  const [messages, setMessages] = useState([]);
-  
-  const sendMessage = async (text) => {
-    const payload = { role: 'user', text };
-    setMessages(prev => [...prev, payload]);
-    
-    const res = await fetch('/api/nexus/chat', { method: 'POST', body: JSON.stringify(payload) });
-    const data = await res.json();
-    setMessages(prev => [...prev, { role: 'assistant', text: data.reply }]);
-  };
-  
-  return <ChatLayout messages={messages} onSend={sendMessage} />;
-}`
+      features: ['Chat interface', 'Message history', 'Collapsible sidebar', 'Responsive layout'],
+      fileName: 'chat.js',
+      codeSnippet: `// Prototype: the reply is simulated locally for now
+setIsLoading(true);
+setTimeout(() => {
+  const aiResponse = simulateAIResponse(currentInput);
+  setMessages(prev => [...prev, { text: aiResponse, isUser: false }]);
+  setIsLoading(false);
+}, 1000 + Math.random() * 2000);`
     },
     {
       title: 'Cam Brain',
-      description: 'JavaScript-based machine learning model trainer for browser environments. Provides an intuitive interface for training, testing, and deploying ML models directly in the browser using TensorFlow.js.',
-      tech: ['JavaScript', 'TensorFlow.js', 'HTML5', 'CSS3', 'Chart.js', 'Web APIs'],
+      description: 'In-browser computer vision with TensorFlow.js: classify uploaded or webcam images with MobileNet, detect objects with COCO-SSD, and teach new classes from the webcam with a KNN classifier on MobileNet features. Includes a FastAPI backend (work in progress) for MobileNetV2 transfer learning.',
+      tech: ['React', 'Vite', 'TensorFlow.js', 'MobileNet', 'COCO-SSD', 'FastAPI', 'Keras'],
       icon: Brain,
       githubUrl: 'https://github.com/Anand-8876/cambrain',
-      features: ['Browser-based Training', 'Model Visualization', 'Real-time Metrics', 'Export Models'],
-      fileName: 'cambrain_core.js',
-      codeSnippet: `import * as tf from '@tensorflow/tfjs';
+      features: ['MobileNet image classification', 'COCO-SSD object detection', 'Webcam KNN trainer', 'FastAPI training backend (WIP)'],
+      fileName: 'trainer.jsx',
+      codeSnippet: `const classifier = knnClassifier.create();
 
-export async function trainModelInBrowser(dataX, dataY) {
-  const model = tf.sequential();
-  model.add(tf.layers.dense({ units: 8, activation: 'relu', inputShape: [1] }));
-  model.add(tf.layers.dense({ units: 1 }));
-  
-  model.compile({
-    optimizer: tf.train.adam(0.01),
-    loss: 'meanSquaredError'
-  });
-  
-  await model.fit(dataX, dataY, { epochs: 50 });
-  return model;
-}`
+const addExample = async (label) => {
+  const img = webcamRef.current.getScreenshot();
+  const imageElement = new Image();
+  imageElement.src = img;
+  imageElement.onload = () => {
+    const activation = net.infer(imageElement, "conv_preds");
+    classifier.addExample(activation, label);
+  };
+};
+
+// later: const result = await classifier.predictClass(activation);`
     }
   ];
 

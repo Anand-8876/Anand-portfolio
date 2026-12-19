@@ -2,13 +2,80 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/components/logo-b.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anand</title>
-    <meta name="description" content="Anand's personal portfolio - Full-Stack Developer specializing in MERN stack, AI/ML, and Computer Vision" />
+    <link rel="icon" type="image/png" href="/src/components/logo-b.png" />
+
+    <title>Anand | Software Development Engineer (Full-Stack, MERN)</title>
+    <meta name="description" content="Anand is a Software Development Engineer in Gurugram, India: full-stack MERN (React, Node.js, Express, MongoDB) with AWS, DevOps (Docker, GitLab CI/CD) and application security." />
+    <link rel="canonical" href="https://anand-portfolio-cyan.vercel.app/" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Naukri, Slack link previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anand" />
+    <meta property="og:url" content="https://anand-portfolio-cyan.vercel.app/" />
+    <meta property="og:title" content="Anand | Software Development Engineer (Full-Stack, MERN)" />
+    <meta property="og:description" content="Full-stack MERN engineer with AWS, DevOps and application security experience. Projects, experience and contact." />
+    <meta property="og:image" content="https://anand-portfolio-cyan.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anand, Software Development Engineer: Full-Stack (MERN), AWS/DevOps, Application Security" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anand | Software Development Engineer (Full-Stack, MERN)" />
+    <meta name="twitter:description" content="Full-stack MERN engineer with AWS, DevOps and application security experience." />
+    <meta name="twitter:image" content="https://anand-portfolio-cyan.vercel.app/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anand",
+        "jobTitle": "Software Development Engineer",
+        "url": "https://anand-portfolio-cyan.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
+        "alumniOf": "Galgotias University",
+        "knowsAbout": ["React", "Node.js", "Express", "MongoDB", "AWS", "Docker", "GitLab CI/CD", "Application Security"],
+        "sameAs": [
+          "https://github.com/Anand-8876",
+          "https://www.linkedin.com/in/anand-29b9b3257"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Static content for crawlers and no-JS visitors. React's createRoot() replaces
+      everything inside #root on load, so real users never see this block.
+    -->
+    <div id="root">
+      <main style="max-width:720px;margin:0 auto;padding:48px 16px;font-family:system-ui,sans-serif;color:#e5e5e5;background:#000">
+        <h1>Anand, Software Development Engineer</h1>
+        <p>Full-stack (MERN) engineer in Gurugram, India, with AWS, DevOps and application security experience.</p>
+
+        <h2>Experience</h2>
+        <h3>Software Development Engineer, SS Innovations International (Sept 2025 to present)</h3>
+        <ul>
+          <li>Sole owner of development, AWS/DevOps and security for a 17-module HIPAA-oriented field-service and clinical operations platform (React, Redux Toolkit, MUI, Node.js, Express, MongoDB, Redis).</li>
+          <li>Built a staged GitLab CI/CD pipeline with blue/green EC2 deploys, self-hosted runners, manual production approval and no SSH.</li>
+          <li>Migrated from PM2 to Docker + ECR with Trivy, Gitleaks and npm-audit release gates and a CycloneDX SBOM.</li>
+          <li>Least-privilege IAM per environment; secrets in SSM Parameter Store and Secrets Manager encrypted with KMS; production Cognito pool with a Lambda user-migration trigger.</li>
+        </ul>
+        <h3>Full Stack Developer Intern, SS Innovations International (Mar to Aug 2025)</h3>
+        <p>Hospital-management features in React/Vite and Node.js; real-time video over WebRTC with Socket.io signalling.</p>
+
+        <h2>Skills</h2>
+        <p>JavaScript, TypeScript, Python, React, Next.js, Node.js, Express, MongoDB, Redis, AWS (EC2, ECR, S3, KMS, Cognito, Lambda, IAM), Docker, Nginx, GitLab CI/CD, Jest, Vitest.</p>
+
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/Anand-8876">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/anand-29b9b3257">LinkedIn</a></li>
+        </ul>
+        <noscript><p>Enable JavaScript to see the interactive version of this site.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

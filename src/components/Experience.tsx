@@ -25,15 +25,16 @@ const Experience = () => {
       period: 'Sept 2025 - Present',
       type: 'Full-time SDE',
       description:
-        'Spearheaded the end-to-end development of "Sutra v3", a highly scalable enterprise-grade web application built using the MERN Stack. Implemented complex dashboards, security audits, and optimized traffic handling workflows.',
+        'Sole owner of development, AWS/DevOps and security for "Sutra v3", a 17-module HIPAA-oriented field-service and clinical operations platform built on the MERN stack. Shipped releases 1.6 → 1.7.6.',
       achievements: [
-        'Security: Integrated AWS Cognito for auth, created AWS Lambda functions for user pool synchronization, encrypted Local Storage auth tokens, and implemented CryptoJS API response encryption.',
-        'Frontend: Architected responsive interfaces using React, Vite, Redux Toolkit, and Material-UI (MUI), featuring charts (Chart.js/Recharts) and GIS mapping (React Leaflet).',
-        'Backend: Designed scalable Node.js/Express.js REST APIs and managed complex database schemas using MongoDB/Mongoose with query optimizations.',
-        'Cloud & DevOps: Configured EC2 Load Balancers for traffic scalability, integrated S3, SES, and SNS, containerized setups with Docker/Nginx, and automated GitLab CI/CD builds.',
+        'Full-stack: Built end-to-end modules (field-service incidents with SLA aging, spare-part/DOA flows, preventive maintenance, OTP-verified site surveys, proctorship) in React (Vite, Redux Toolkit, MUI) over Node/Express/MongoDB, with Leaflet maps, Recharts dashboards and Socket.io notifications.',
+        'CI/CD: Built a staged GitLab pipeline with blue/green EC2 deploys, self-hosted runners, branch/tag guards, manual production approval and no SSH, cutting staging deploys to ~20 minutes.',
+        'Containers: Migrated from PM2 to Docker + ECR (immutable tags, scan-on-push) with Trivy, Gitleaks and npm-audit gates blocking releases on HIGH/CRITICAL findings, plus a CycloneDX SBOM.',
+        'AWS: Applied least-privilege IAM per environment, moved secrets to SSM Parameter Store + Secrets Manager encrypted with KMS, and stood up a production Cognito pool with a unit-tested Lambda user-migration trigger.',
+        'AppSec: Redis-backed session revocation (fixed a race), CSRF, CSP/HSTS, CORS allowlist, rate limiting, multi-tenant zone access control, patient-data log masking and OTP-gated exports (~50 endpoints).',
         'Architecture: Authored Low-Level Design (LLD) documents for Incident Management, Service Operations, and Pickup Tracking systems.'
       ],
-      skills: ['React.js', 'Redux Toolkit', 'Material-UI (MUI)', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'AWS Cognito/Lambda', 'CryptoJS', 'Docker', 'Nginx', 'GitLab CI/CD', 'WebRTC', 'Socket.io', 'Chart.js', 'React Leaflet', 'Nodemailer'],
+      skills: ['React', 'Redux Toolkit', 'MUI', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Redis', 'AWS (EC2, ECR, S3, KMS, Cognito, Lambda, IAM)', 'Docker', 'Nginx', 'GitLab CI/CD', 'Trivy', 'Socket.io', 'Recharts', 'React Leaflet'],
       icon: ShieldCheck
     },
     {
@@ -43,12 +44,12 @@ const Experience = () => {
       period: 'Mar 2025 - Aug 2025',
       type: 'Internship',
       description:
-        'Engineered features for hospital telemetry systems and medical data visualization dashboards.',
+        'Built hospital-management features in React/Vite over a Node.js backend.',
       achievements: [
-        'Optimized custom telemetry streaming components utilizing React, Vite, and Node.js backend nodes.',
-        'Configured real-time hospital network communications and telemetry feeds with Socket.io.'
+        'Built hospital-management features with React, Vite and Node.js.',
+        'Implemented real-time video over WebRTC, with Socket.io for signalling.'
       ],
-      skills: ['React', 'Vite', 'Node.js', 'Express.js', 'Socket.io', 'MongoDB', 'Tailwind CSS'],
+      skills: ['React', 'Vite', 'Node.js', 'Express.js', 'WebRTC', 'Socket.io', 'MongoDB'],
       icon: Code
     },
     {
