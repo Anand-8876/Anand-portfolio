@@ -35,8 +35,58 @@ def get(self, path, auth=False, **kw):
                       allow_redirects=False, **kw)`
     },
     {
+      title: 'CodeArena',
+      description: 'A DSA practice platform and online judge: 100 problems, a Monaco editor, progressive unlocks and a leaderboard. A Python/JS judge runs submissions in a concurrency-limited subprocess pool with time/output/heap limits, cross-checked against reference solutions.',
+      tech: ['Node.js', 'Express', 'SQLite', 'JWT', 'Python', 'Monaco'],
+      icon: FileCode,
+      githubUrl: 'https://github.com/Anand-8876/coding-round',
+      features: ['Sandboxed code execution', 'Time / output / heap limits', 'Monaco editor', 'Leaderboard & unlocks'],
+      fileName: 'judge-overview.txt',
+      codeSnippet: `# How the judge runs code (summary, not source)
+pool:    concurrency-limited subprocess pool
+limits:  wall-time · output size · heap/memory
+langs:   Python + JavaScript
+verify:  run against reference solutions in both
+         languages, diff stdout per test case
+verdict: AC / WA / TLE / MLE / RE`
+    },
+    {
+      title: 'FitTrack',
+      description: 'An AI nutrition and fitness tracker. Log meals by photo, text or entry; the Claude API returns structured outputs that itemise calories and macros (including Indian meals). A photo body-fat estimate drives Katch-McArdle targets. DB-backed sessions with hashed tokens and device revocation.',
+      tech: ['Next.js', 'TypeScript', 'Prisma', 'Tailwind', 'Claude API'],
+      icon: Brain,
+      githubUrl: 'https://github.com/Anand-8876/fitness-track',
+      features: ['Photo → macros (Claude API)', 'Structured-output parsing', 'Katch-McArdle targets', 'Hashed-token sessions'],
+      fileName: 'macros.ts',
+      codeSnippet: `// Claude returns a typed JSON schema, not prose,
+// so the macros parse straight into the DB.
+const { items } = await claude.structured({
+  schema: MealSchema,          // zod/JSON schema
+  input: photoOrText,
+});
+// -> [{ name, grams, kcal, protein, carbs, fat }]
+await db.meal.create({ data: { userId, items } });`
+    },
+    {
+      title: 'Anand-OS',
+      description: 'A desktop operating system in the browser: a window manager, a Unix-style shell, an IndexedDB-backed file system, permission-sandboxed apps, and a Claude-powered assistant that drives the OS through tool calls.',
+      tech: ['React', 'TypeScript', 'Zustand', 'Vite', 'Claude API'],
+      icon: Briefcase,
+      githubUrl: 'https://github.com/Anand-8876/Anand-OS',
+      features: ['Window manager + shell', 'IndexedDB file system', 'Permission-sandboxed apps', 'AI assistant via tool calls'],
+      fileName: 'sandbox.ts',
+      codeSnippet: `// Every app runs in a sandboxed iframe and must
+// hold the permission for each syscall it makes.
+function syscall(manifest, name, args) {
+  const needed = REQUIRED[name];        // e.g. 'fs:write'
+  if (needed && !manifest.permissions.includes(needed))
+    throw new SyscallError(\`EPERM: \${name} needs \${needed}\`);
+  return run(name, args);               // logged in Task Manager
+}`
+    },
+    {
       title: 'SSI Sutra v3',
-      description: 'HIPAA-oriented field-service and clinical operations platform (17+ modules) for surgical robots. Sole owner of development, AWS/DevOps and security. Company code, so it is not public.',
+      description: 'HIPAA-oriented field-service and clinical operations platform (17+ modules) for surgical robots. Core engineer; sole owner of AWS/DevOps and security. Company code, so it is not public.',
       tech: ['React', 'Redux Toolkit', 'MUI', 'Node.js', 'Express', 'MongoDB', 'Redis', 'AWS', 'Docker', 'Nginx', 'GitLab CI/CD'],
       icon: Briefcase,
       githubUrl: 'https://github.com/Anand-8876',

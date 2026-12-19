@@ -25,14 +25,16 @@ const Experience = () => {
       period: 'Sept 2025 - Present',
       type: 'Full-time SDE',
       description:
-        'Sole owner of development, AWS/DevOps and security for "Sutra v3", a 17-module HIPAA-oriented field-service and clinical operations platform built on the MERN stack. Shipped releases 1.6 → 1.7.6.',
+        'Core engineer on "Sutra v3", a 17-module MERN platform running installation, field-service and clinical operations for SSI Mantra surgical robots. 590+ commits across releases 1.6 → 1.7.5; sole owner of AWS/DevOps and security.',
       achievements: [
         'Full-stack: Built end-to-end modules (field-service incidents with SLA aging, spare-part/DOA flows, preventive maintenance, OTP-verified site surveys, proctorship) in React (Vite, Redux Toolkit, MUI) over Node/Express/MongoDB, with Leaflet maps, Recharts dashboards and Socket.io notifications.',
         'CI/CD: Built a staged GitLab pipeline with blue/green EC2 deploys, self-hosted runners, branch/tag guards, manual production approval and no SSH, cutting staging deploys to ~20 minutes.',
         'Containers: Migrated from PM2 to Docker + ECR (immutable tags, scan-on-push) with Trivy, Gitleaks and npm-audit gates blocking releases on HIGH/CRITICAL findings, plus a CycloneDX SBOM.',
         'AWS: Applied least-privilege IAM per environment, moved secrets to SSM Parameter Store + Secrets Manager encrypted with KMS, and stood up a production Cognito pool with a unit-tested Lambda user-migration trigger.',
-        'AppSec: Redis-backed session revocation (fixed a race), CSRF, CSP/HSTS, CORS allowlist, rate limiting, multi-tenant zone access control, patient-data log masking and OTP-gated exports (~50 endpoints).',
-        'Architecture: Authored Low-Level Design (LLD) documents for Incident Management, Service Operations, and Pickup Tracking systems.'
+        'AppSec: Redis-backed session revocation (fixed a race), CSRF, CSP/HSTS, CORS allowlist, rate limiting, multi-tenant zone access control, patient-data log masking and OTP-gated exports; secured ~300 APIs via a JWT/bcrypt/RBAC audit.',
+        'AI: Built "Sutra Copilot", an in-app AI navigation tool on a local Llama 3 model (Ollama) with OpenCV surgical-camera tracking.',
+        'Integrations: Integrated attendance and travel with the HRMS — cron-driven leave sync, OD submission, approval delegation and email alerts.',
+        'Architecture: Authored Low-Level Design (LLD) documents, and led on-site client demos and technical training for surgeons at KGMU Lucknow.'
       ],
       skills: ['React', 'Redux Toolkit', 'MUI', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Redis', 'AWS (EC2, ECR, S3, KMS, Cognito, Lambda, IAM)', 'Docker', 'Nginx', 'GitLab CI/CD', 'Trivy', 'Socket.io', 'Recharts', 'React Leaflet'],
       icon: ShieldCheck
@@ -51,6 +53,20 @@ const Experience = () => {
       ],
       skills: ['React', 'Vite', 'Node.js', 'Express.js', 'WebRTC', 'Socket.io', 'MongoDB'],
       icon: Code
+    },
+    {
+      title: 'SAP Developer Trainee',
+      company: 'Plumcot Systems',
+      location: 'India',
+      period: 'Sept 2024 - Feb 2025',
+      type: 'Trainee',
+      description:
+        'Learned SAP ABAP fundamentals under mentorship.',
+      achievements: [
+        'Helped configure, test and document SAP modules.',
+      ],
+      skills: ['SAP ABAP', 'SAP'],
+      icon: TerminalSquare
     },
     {
       title: 'Software Developer Intern',

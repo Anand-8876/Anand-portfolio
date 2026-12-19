@@ -29,6 +29,13 @@ const Contact = () => {
       href: 'https://www.linkedin.com/in/anand-29b9b3257/',
       icon: Linkedin,
       desc: 'Connect professionally'
+    },
+    {
+      name: 'Interactive CV',
+      value: 'anand-cv.vercel.app',
+      href: 'https://anand-cv.vercel.app',
+      icon: Terminal,
+      desc: 'Terminal-style resume + PDF download'
     }
   ];
 
