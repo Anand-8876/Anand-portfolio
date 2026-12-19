@@ -245,7 +245,7 @@ const Hero = () => {
                 <img
                   src={avatarImg}
                   alt="Anand Profile"
-                  className="w-full h-full object-cover filter grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out cursor-pointer"
                   onError={(e: any) => {
                     e.target.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop';
                   }}
