@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Eye, Brain, Briefcase, FileCode, Check } from 'lucide-react';
+import { ExternalLink, Github, Eye, Brain, Briefcase, FileCode, Check, ShieldCheck } from 'lucide-react';
 
 interface Project {
   title: string;
@@ -15,6 +15,25 @@ interface Project {
 
 const Projects = () => {
   const projects: Project[] = [
+    {
+      title: 'webscan',
+      description: 'A single-file web-app security scanner I built to learn how baseline scanners work. Point it at one site you are authorized to test; it runs safe, read-only, WSTG-aligned checks and writes a Markdown + JSON report. Scope-locked and non-destructive (GET/HEAD/OPTIONS only).',
+      tech: ['Python', 'requests', 'WSTG / OWASP'],
+      icon: ShieldCheck,
+      githubUrl: 'https://github.com/Anand-8876/webscan',
+      features: ['Security headers, cookies, CORS, TLS', 'Exposed-file & endpoint discovery', 'Unauth-access & injection signals', 'Scope-locked, rate-limited, read-only'],
+      fileName: 'scan.py',
+      codeSnippet: `def in_scope(self, u):
+    return urlparse(u).netloc == self.host
+
+def get(self, path, auth=False, **kw):
+    url = urljoin(self.base + "/", path.lstrip("/"))
+    if not self.in_scope(url):   # never wander off the target host
+        return None
+    # rate-limit, then read-only request (no redirects followed)
+    return self.s.get(url, headers=h, timeout=self.timeout,
+                      allow_redirects=False, **kw)`
+    },
     {
       title: 'SSI Sutra v3',
       description: 'HIPAA-oriented field-service and clinical operations platform (17+ modules) for surgical robots. Sole owner of development, AWS/DevOps and security. Company code, so it is not public.',
