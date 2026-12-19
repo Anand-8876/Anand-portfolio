@@ -18,6 +18,7 @@ const Hero = () => {
   ]);
 
   const terminalEndRef = useRef<HTMLDivElement>(null);
+  const terminalBodyRef = useRef<HTMLDivElement>(null);
 
   const roles = [
     'Software Development Engineer',
@@ -54,10 +55,10 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, [displayText, isTyping, currentRole]);
 
-  // Scroll terminal to bottom
+  // Scroll the terminal's own container to the bottom (not the whole page)
   useEffect(() => {
-    if (terminalEndRef.current) {
-      terminalEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (terminalBodyRef.current) {
+      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
     }
   }, [terminalHistory]);
 
@@ -177,7 +178,7 @@ const Hero = () => {
                 <Terminal className="w-3.5 h-3.5 text-neutral-600" />
               </div>
               
-              <div className="p-4 h-40 overflow-y-auto space-y-1.5 text-neutral-400 scrollbar-thin select-text">
+              <div ref={terminalBodyRef} className="p-4 h-40 overflow-y-auto space-y-1.5 text-neutral-400 scrollbar-thin select-text">
                 {terminalHistory.map((line, idx) => (
                   <div key={idx} className={line.startsWith('anand@sde') ? 'text-white' : 'text-neutral-500'}>
                     {line}
