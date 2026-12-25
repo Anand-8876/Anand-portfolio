@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Eye, Brain, Briefcase, FileCode, Check, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Github, Eye, Brain, Briefcase, FileCode, Check, ShieldCheck, Mic, Dumbbell } from 'lucide-react';
 
 interface Project {
   title: string;
@@ -8,6 +8,7 @@ interface Project {
   tech: string[];
   icon: any;
   githubUrl: string;
+  liveUrl?: string;
   features: string[];
   fileName: string;
   codeSnippet: string;
@@ -39,7 +40,8 @@ def get(self, path, auth=False, **kw):
       description: 'A DSA practice platform and online judge: 100 problems, a Monaco editor, progressive unlocks and a leaderboard. A Python/JS judge runs submissions in a concurrency-limited subprocess pool with time/output/heap limits, cross-checked against reference solutions.',
       tech: ['Node.js', 'Express', 'SQLite', 'JWT', 'Python', 'Monaco'],
       icon: FileCode,
-      githubUrl: 'https://github.com/Anand-8876/coding-round',
+      githubUrl: 'https://github.com/Anand-8876/codearena',
+      liveUrl: 'https://coding-round.vercel.app',
       features: ['Sandboxed code execution', 'Time / output / heap limits', 'Monaco editor', 'Leaderboard & unlocks'],
       fileName: 'judge-overview.txt',
       codeSnippet: `# How the judge runs code (summary, not source)
@@ -49,6 +51,26 @@ langs:   Python + JavaScript
 verify:  run against reference solutions in both
          languages, diff stdout per test case
 verdict: AC / WA / TLE / MLE / RE`
+    },
+    {
+      title: 'Nova',
+      description: 'A Jarvis-style voice and chat assistant that runs fully offline on my own machine: a LoRA fine-tuned Qwen3-1.7B (GGUF) on CPU via llama.cpp with streamed replies, Whisper speech-to-text and Piper text-to-speech for hands-free use, and a React console with an audio-reactive Three.js core. No cloud LLM APIs.',
+      tech: ['Python', 'FastAPI', 'llama.cpp', 'Whisper', 'Piper', 'React', 'Three.js'],
+      icon: Mic,
+      githubUrl: 'https://github.com/Anand-8876/nova-app',
+      features: ['Fine-tuned Qwen3-1.7B (LoRA)', 'Streamed replies on CPU', 'Whisper STT + Piper TTS', 'Audio-reactive 3D core'],
+      fileName: 'main.py',
+      codeSnippet: `def generate(req: ChatRequest):
+    prompt = build_prompt(SYSTEM[req.mode], req.messages[-MAX_HISTORY:])
+    with lock:
+        raw, sent = "", 0
+        for chunk in llm(prompt, max_tokens=MAX_TOKENS[req.mode],
+                         stop=["<|im_end|>", "<|im_start|>"], stream=True):
+            raw += chunk["choices"][0]["text"]
+            visible = clean(raw).lstrip()   # hide <think> blocks
+            if len(visible) > sent:
+                yield visible[sent:]        # stream new text only
+                sent = len(visible)`
     },
     {
       title: 'FitTrack',
@@ -73,6 +95,7 @@ await db.meal.create({ data: { userId, items } });`
       tech: ['React', 'TypeScript', 'Zustand', 'Vite', 'Claude API'],
       icon: Briefcase,
       githubUrl: 'https://github.com/Anand-8876/Anand-OS',
+      liveUrl: 'https://anand-os.vercel.app',
       features: ['Window manager + shell', 'IndexedDB file system', 'Permission-sandboxed apps', 'AI assistant via tool calls'],
       fileName: 'sandbox.ts',
       codeSnippet: `// Every app runs in a sandboxed iframe and must
@@ -82,6 +105,26 @@ function syscall(manifest, name, args) {
   if (needed && !manifest.permissions.includes(needed))
     throw new SyscallError(\`EPERM: \${name} needs \${needed}\`);
   return run(name, args);               // logged in Task Manager
+}`
+    },
+    {
+      title: 'Fitness Plan Tracker',
+      description: 'An installable PWA for phone and desktop that tracks my daily routine, diet and gym split from a chosen start date: meals and protein, water, sets with last-time hints, weekly weigh-ins and progress charts. Works offline and keeps all data on the device.',
+      tech: ['JavaScript', 'PWA', 'Service Worker', 'localStorage', 'CSS'],
+      icon: Dumbbell,
+      githubUrl: 'https://github.com/Anand-8876/fitness-tracker',
+      liveUrl: 'https://fitness-tracker-opal-two.vercel.app',
+      features: ['Installable, works offline', 'Date-wise daily logging', 'Weekly weigh-ins + charts', 'Data stays on device'],
+      fileName: 'app.js',
+      codeSnippet: `// Heaviest weight ever lifted for an exercise,
+// counting only days before the one being viewed.
+function bestKg(id, before) {
+  let b = 0;
+  for (const [d, r] of Object.entries(S().days))
+    if (d < before)
+      for (const s of validSets(r.sets?.[id]))
+        b = Math.max(b, num(s.kg));
+  return b;
 }`
     },
     {
@@ -287,15 +330,29 @@ const addExample = async (label) => {
                     </div>
                   </div>
 
-                  {/* Right Action Link */}
+                  {/* Right Action Links */}
+                  <div className="flex items-center gap-1.5">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} live demo`}
+                      className="flex items-center gap-1 px-1.5 py-1 rounded bg-neutral-900 border border-neutral-850 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors font-mono text-[9px] uppercase tracking-wider"
+                    >
+                      <ExternalLink className="w-3 h-3" /> Live
+                    </a>
+                  )}
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${project.title} on GitHub`}
                     className="p-1 rounded bg-neutral-900 border border-neutral-850 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
                   >
                     <Github className="w-3.5 h-3.5" />
                   </a>
+                  </div>
                 </div>
 
                 {/* Editor Body */}
